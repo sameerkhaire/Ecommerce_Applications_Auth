@@ -1,0 +1,83 @@
+<!-- <app-item (sendDataToParent)="OnDataRecieved($event)"></app-item> -->
+<form [formGroup]="prodsForm" class="container"(ngSubmit)="onSubmit()">
+  <div class="form-row">
+    <div class="col-md-4 mb-3">
+      <label for="name">Product name</label>
+      <input type="text" class="form-control" formControlName="name" id="name" required>
+      <div
+      *ngIf="prodsForm.get('name')?.invalid && (prodsForm.get('name')?.dirty || prodsForm.get('name')?.touched)"
+      class="alert alert-danger"
+    >
+      <div *ngIf="prodsForm.get('name')?.hasError('required')">Name is required.</div>
+    </div>
+     
+    </div>
+    <div class="col-md-4 mb-3">
+      <label for="description">Description</label>
+      <input type="text" class="form-control" formControlName="description" id="description" required>
+      <div
+      *ngIf="prodsForm.get('description')?.invalid && (prodsForm.get('description')?.dirty || prodsForm.get('description')?.touched)"
+      class="alert alert-danger"
+    >
+      <div *ngIf="prodsForm.get('description')?.hasError('required')">description is required.</div>
+      <div *ngIf="prodsForm.get('description')?.hasError('minlength')">description length must be 2.</div>
+    </div>
+   
+    </div>
+<div class="form-row">
+  <div class="col-md-4 mb-3">
+    <label for="pictureUrl">Image</label>
+    <input type="file" class="form-control" formControlName="pictureUrl" id="pictureUrl" accept="Image/*" (change)="onFileChange($event)" required>
+    <div
+    *ngIf="prodsForm.get('pictureUrl')?.invalid && (prodsForm.get('pictureUrl')?.dirty || prodsForm.get('pictureUrl')?.touched)"
+    class="alert alert-danger"
+  >
+    <div *ngIf="prodsForm.get('pictureUrl')?.hasError('pictureUrl')">Image is required.</div>
+  </div>
+</div>
+  <div class="form-row">
+      <div class="col-md-3 mb-3">
+        <label for="price">Price</label>
+        <input type="number" class="form-control" formControlName="price" id="price" required>
+        <div
+        *ngIf="prodsForm.get('price')?.invalid && (prodsForm.get('price')?.dirty || prodsForm.get('price')?.touched)"
+        class="alert alert-danger"
+      >
+        <div *ngIf="prodsForm.get('price')?.hasError('required')">Price is required.</div>
+      </div>
+      </div>
+    </div>
+      <div class="col-md-3 mb-3">
+        <label for="type">Product Type</label>
+        <input type="text" class="form-control"  formControlName="type" id="type" required>
+        <div
+        *ngIf="prodsForm.get('type')?.invalid && (prodsForm.get('type')?.dirty || prodsForm.get('type')?.touched)"
+        class="alert alert-danger"
+      >
+        <div *ngIf="prodsForm.get('type')?.hasError('required')">Product Type is required.</div>
+      </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <label for="brand">Brand</label>
+      <input type="text" class="form-control" formControlName="brand" id="brand" required>
+      <div
+      *ngIf="prodsForm.get('brand')?.invalid && (prodsForm.get('brand')?.dirty || prodsForm.get('brand')?.touched)"
+      class="alert alert-danger"
+    >
+      <div *ngIf="prodsForm.get('brand')?.hasError('required')">Product Brand is required.</div>
+    </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <label for="quantityInStock">Quantity</label>
+      <input type="number" class="form-control" formControlName="quantityInStock" id="quantityInStock" required>
+      <div
+      *ngIf="prodsForm.get('quantityInStock')?.invalid && (prodsForm.get('quantityInStock')?.dirty || prodsForm.get('quantityInStock')?.touched)"
+      class="alert alert-danger"
+    >
+      <div *ngIf="prodsForm.get('quantityInStock')?.hasError('quantityInStock')">Product Quantity is required.</div>
+    </div>
+    </div>
+  <button class="btn btn-success" type="submit" [disabled]="prodsForm.invalid">Submit</button>
+  </div>
+</form>

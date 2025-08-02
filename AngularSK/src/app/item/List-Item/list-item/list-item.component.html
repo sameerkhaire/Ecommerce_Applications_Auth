@@ -1,0 +1,21 @@
+
+div.con
+<table class="table table-striped">
+    <thead>
+    <tr>
+      <th scope="col">Product Name</th>
+      <th scope="col">Description</th>
+      <th scope="col">Price</th>
+      <th scope="col">Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let prd of product">
+      <td> {{prd.name}} </td>
+      <td>{{prd.description}}</td>
+      <td>{{prd.price}}</td>
+      <td><button class="btn btn-primary" (click)="GetPrdsById(prd.id)">Edit</button> <button class="btn btn-danger" (click)="DeletePrds(prd.id)">Delete</button></td>
+    </tr>
+    </tbody>
+  </table>
+  
